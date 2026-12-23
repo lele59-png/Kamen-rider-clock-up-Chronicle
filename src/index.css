@@ -1,0 +1,428 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Chakra Petch", system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+:root {
+  color-scheme: dark;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  background-color: #090d14;
+  font-family: var(--font-sans);
+  touch-action: none;
+}
+
+.landscape-lock-root {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background-color: #090d14;
+}
+
+@media (orientation: portrait) {
+  .landscape-lock-root {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    width: 100vh;
+    width: 100dvh;
+    height: 100vw;
+    height: 100dvw;
+    transform: translate(-50%, -50%) rotate(90deg);
+    transform-origin: center center;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono-num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes floatUpFade {
+  0% {
+    opacity: 1;
+    transform: translate(-50%, -10%) scale(0.85);
+  }
+  20% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1.12);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -155%) scale(0.95);
+  }
+}
+
+.animate-float-dmg {
+  animation: floatUpFade 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes bannerSlideIn {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -16px) scale(0.94);
+  }
+  18% {
+    opacity: 1;
+    transform: translate(-50%, 0) scale(1);
+  }
+  82% {
+    opacity: 1;
+    transform: translate(-50%, 0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, 8px) scale(0.98);
+  }
+}
+
+.animate-combat-banner {
+  animation: bannerSlideIn 1.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes scanFlash {
+  0% {
+    opacity: 0.72;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+.animate-screen-flash {
+  animation: scanFlash 0.38s ease-out forwards;
+}
+
+/* Story Intro Cinematic Animations */
+@keyframes meteorDive {
+  0% {
+    opacity: 0;
+    transform: translate(38vw, -48vh) rotate(-42deg) scaleX(0.4);
+  }
+  12% {
+    opacity: 1;
+  }
+  58% {
+    opacity: 1;
+    transform: translate(-4vw, 6vh) rotate(-42deg) scaleX(1.35);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-18vw, 18vh) rotate(-42deg) scaleX(0.2);
+  }
+}
+
+.animate-meteor-dive {
+  animation: meteorDive 2.4s cubic-bezier(0.32, 0.01, 0.25, 1) forwards;
+}
+
+@keyframes impactExpand {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.15);
+  }
+  35% {
+    opacity: 0;
+  }
+  42% {
+    opacity: 0.95;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(2.8);
+  }
+}
+
+.animate-impact-ring {
+  animation: impactExpand 3.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes cinematicFadeUp {
+  0% {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+  20% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  82% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+}
+
+.animate-cine-text {
+  animation: cinematicFadeUp 4.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes scanSweep {
+  0% {
+    transform: translateY(-100%);
+  }
+  100% {
+    transform: translateY(220%);
+  }
+}
+
+.animate-scan-sweep {
+  animation: scanSweep 2.6s linear infinite;
+}
+
+@keyframes meteorSpaceTravel {
+  0% {
+    opacity: 0;
+    transform: translate(-38vw, -22vh) rotate(24deg) scale(0.72);
+  }
+  12% {
+    opacity: 1;
+  }
+  88% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0.9;
+    transform: translate(12vw, 14vh) rotate(24deg) scale(1.18);
+  }
+}
+
+.animate-meteor-space {
+  animation: meteorSpaceTravel 3.2s cubic-bezier(0.28, 0.05, 0.4, 1) forwards;
+}
+
+@keyframes eggGlowPulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.88;
+  }
+  50% {
+    transform: scale(1.08);
+    opacity: 1;
+  }
+}
+
+.animate-egg-pulse {
+  animation: eggGlowPulse 1.3s ease-in-out infinite;
+}
+
+@keyframes shellCrackLeft {
+  0% { transform: translate(0, 0) rotate(0deg); }
+  100% { transform: translate(-22px, -14px) rotate(-28deg); opacity: 0.5; }
+}
+
+@keyframes shellCrackRight {
+  0% { transform: translate(0, 0) rotate(0deg); }
+  100% { transform: translate(22px, -12px) rotate(28deg); opacity: 0.5; }
+}
+
+.animate-shell-left {
+  animation: shellCrackLeft 1.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-shell-right {
+  animation: shellCrackRight 1.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes wormRise {
+  0% { transform: translateY(36px) scale(0.75); opacity: 0; }
+  100% { transform: translateY(-10px) scale(1.05); opacity: 0.92; }
+}
+
+.animate-worm-rise {
+  animation: wormRise 1.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes zecterFlyIn {
+  0% {
+    opacity: 0;
+    transform: translate(-42vw, -24vh) scale(0.45) rotate(-18deg);
+  }
+  65% {
+    opacity: 1;
+    transform: translate(2vw, -2vh) scale(1.08) rotate(4deg);
+  }
+  100% {
+    opacity: 1;
+    transform: translate(0, 0) scale(1) rotate(0deg);
+  }
+}
+
+.animate-zecter-fly {
+  animation: zecterFlyIn 1.15s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes sunriseRise {
+  0% { transform: translate(-50%, 60%) scale(0.7); opacity: 0.3; }
+  100% { transform: translate(-50%, 0%) scale(1.05); opacity: 1; }
+}
+
+.animate-sunrise-rise {
+  animation: sunriseRise 3.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Floating Combo Counter & S/SS/SSS Rank Animations */
+@keyframes comboPop {
+  0% {
+    transform: scale(1.38) translateX(-8px);
+    opacity: 0.92;
+  }
+  45% {
+    transform: scale(0.95) translateX(2px);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1) translateX(0);
+    opacity: 1;
+  }
+}
+
+.animate-combo-pop {
+  animation: comboPop 0.24s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes rankSlam {
+  0% {
+    opacity: 0;
+    transform: scale(2.15) rotate(-14deg) skewX(-12deg);
+  }
+  55% {
+    opacity: 1;
+    transform: scale(0.92) rotate(-4deg) skewX(-8deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(-5deg) skewX(-8deg);
+  }
+}
+
+.animate-rank-slam {
+  animation: rankSlam 0.32s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes rankEnter {
+  0% {
+    opacity: 0;
+    transform: translateX(36px) scale(0.9);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+.animate-rank-enter {
+  animation: rankEnter 0.26s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes clockStreakSlide {
+  0% {
+    opacity: 0;
+    transform: translateX(-115%) skewX(-24deg);
+  }
+  35% {
+    opacity: 0.72;
+  }
+  70% {
+    opacity: 0.55;
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(175%) skewX(-24deg);
+  }
+}
+
+.animate-clock-streak {
+  animation: clockStreakSlide 1.15s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+@keyframes rankAuraGlow {
+  0%, 100% {
+    opacity: 0.48;
+    transform: scale(0.94);
+  }
+  50% {
+    opacity: 0.85;
+    transform: scale(1.06);
+  }
+}
+
+.animate-rank-aura {
+  animation: rankAuraGlow 1.1s ease-in-out infinite;
+}
+
+@keyframes eqBarPulse {
+  0%, 100% {
+    transform: scaleY(0.28);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.animate-eq-bar {
+  transform-origin: bottom center;
+  animation: eqBarPulse 0.72s ease-in-out infinite;
+}
+
+@keyframes rotateToLandscape {
+  0%, 18% {
+    transform: rotate(0deg);
+  }
+  50%, 72% {
+    transform: rotate(-90deg);
+  }
+  100% {
+    transform: rotate(0deg);
+  }
+}
+
+.animate-rotate-phone {
+  animation: rotateToLandscape 2.4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-float-dmg,
+  .animate-combat-banner,
+  .animate-screen-flash,
+  .animate-meteor-dive,
+  .animate-impact-ring,
+  .animate-cine-text,
+  .animate-scan-sweep,
+  .animate-meteor-space,
+  .animate-egg-pulse,
+  .animate-shell-left,
+  .animate-shell-right,
+  .animate-worm-rise,
+  .animate-zecter-fly,
+  .animate-sunrise-rise,
+  .animate-combo-pop,
+  .animate-rank-slam,
+  .animate-rank-enter,
+  .animate-clock-streak,
+  .animate-rank-aura,
+  .animate-eq-bar,
+  .animate-rotate-phone {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}

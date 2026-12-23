@@ -1,0 +1,6 @@
+{
+  "name": "Kabuto: Clock Up Chronicle",
+  "description": "Game aksi 3D Kamen Rider Kabuto dengan Story Mode setia serial, grafis bergaya Mobile Legends, dan sistem pertarungan real-time Clock Up.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
