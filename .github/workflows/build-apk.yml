@@ -97,13 +97,13 @@ jobs:
           sed -i -E "s/versionName \"[^\"]*\"/versionName \"$VERSION_NAME\"/" android/app/build.gradle
           grep -E "versionCode|versionName" android/app/build.gradle
 
-      - name: Build APK (unsigned, dengan cubaan semula)
+      - name: Build APK debug (boleh dipasang tanpa keystore)
         working-directory: android
         run: |
           chmod +x gradlew
           OK=0
           for i in 1 2 3 4 5; do
-            ./gradlew assembleRelease --no-daemon 2>&1 | tee build.log
+            ./gradlew assembleDebug --no-daemon 2>&1 | tee build.log
             if [ "${PIPESTATUS[0]}" -eq 0 ]; then
               OK=1
               break
@@ -118,56 +118,10 @@ jobs:
           rm -f build.log
           [ "$OK" = "1" ] || { echo "Build gagal."; exit 1; }
 
-      - name: Sediakan keystore
-        env:
-          KEYSTORE_B64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
-          STORE_PASS: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
-          KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
-          KEY_PASS: ${{ secrets.ANDROID_KEY_PASSWORD }}
+      - name: Salin APK
         run: |
-          for V in KEYSTORE_B64 STORE_PASS KEY_ALIAS KEY_PASS; do
-            if [ -z "${!V}" ]; then
-              echo "GAGAL: secret untuk $V kosong atau belum ditambah dalam repo ini."
-              echo "Tambah secret di Settings > Secrets and variables > Actions, atau jalankan Generate Keystore dalam repo ini."
-              exit 1
-            fi
-          done
-
-          printf '%s' "$KEYSTORE_B64" | tr -d ' \r\n\t' | base64 -d > "$GITHUB_WORKSPACE/release.jks"
-
-          if ! keytool -list -keystore "$GITHUB_WORKSPACE/release.jks" -storepass "$STORE_PASS" > /dev/null 2>&1; then
-            echo "GAGAL: keystore tak boleh dibuka. ANDROID_KEYSTORE_BASE64 dan ANDROID_KEYSTORE_PASSWORD tak sepadan. Jalankan Generate Keystore semula dalam repo ini."
-            exit 1
-          fi
-
-          if ! keytool -list -keystore "$GITHUB_WORKSPACE/release.jks" -storepass "$STORE_PASS" -alias "$KEY_ALIAS" > /dev/null 2>&1; then
-            echo "GAGAL: alias dalam ANDROID_KEY_ALIAS tak wujud dalam keystore. Semak nama alias."
-            exit 1
-          fi
-
-          echo "Keystore sedia."
-
-      - name: Sign APK
-        env:
-          KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
-          STORE_PASS: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
-          KEY_PASS: ${{ secrets.ANDROID_KEY_PASSWORD }}
-        run: |
-          BT=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
-          echo "Guna build-tools: $BT"
-          OUT=android/app/build/outputs/apk/release
-          UNSIGNED=$(ls "$OUT"/*-unsigned.apk | head -1)
-
-          "$BT/zipalign" -f -p 4 "$UNSIGNED" aligned.apk
-          "$BT/apksigner" sign \
-            --ks "$GITHUB_WORKSPACE/release.jks" \
-            --ks-key-alias "$KEY_ALIAS" \
-            --ks-pass env:STORE_PASS \
-            --key-pass env:KEY_PASS \
-            --out "$APK_NAME" \
-            aligned.apk
-
-          rm -f aligned.apk
+          APK_SRC=$(ls android/app/build/outputs/apk/debug/*.apk | head -1)
+          cp "$APK_SRC" "$APK_NAME"
           ls -l "$APK_NAME"
 
       - name: Upload artifact APK
@@ -185,8 +139,4 @@ jobs:
           make_latest: true
           body: |
             Build #${{ github.run_number }} dari commit ${{ github.sha }}.
-            Pasang APK ini di Android. Untuk kemas kini, pasang di atas versi lama (tak perlu uninstall).
-
-      - name: Bersihkan keystore
-        if: always()
-        run: rm -f "$GITHUB_WORKSPACE/release.jks"
+            APK debug (ditandatangani dengan kunci debug automatik). Pasang di Android: benarkan pemasangan dari sumber luar jika diminta.
